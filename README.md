@@ -2,8 +2,9 @@
 
 صفحة ويب لإرسال وتسجيل البيانات مباشرة إلى **Google Apps Script** دون مغادرة الصفحة.
 
-## بيانات الربط (Endpoint)
-- **URL:** `https://script.google.com/macros/s/AKfycbxXgXUYmwyC6NPU2ysKrXHBGWjmrgIdcMhTpZSves7sPoC-yePKz-yNIeVpyryy6BzrhQ/exec`
+## بيانات النشر والربط
+- **Deployment ID:** `AKfycbxLNXImM6HvBroWLQLCiOBt_zVewWVzAFvs4QSq89_C1Tl56eCXa5xI7vtPpN-Twl7D1w`
+- **Web App URL:** `https://script.google.com/macros/s/AKfycbxLNXImM6HvBroWLQLCiOBt_zVewWVzAFvs4QSq89_C1Tl56eCXa5xI7vtPpN-Twl7D1w/exec`
 - **Method:** `POST`
 - **Mode:** `no-cors`
 - **Content-Type:** `application/json`
