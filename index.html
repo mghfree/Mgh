@@ -1,9 +1,48 @@
-<iframe name="hidden_iframe" style="display:none;"></iframe>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل البيانات</title>
+</head>
+<body style="font-family: sans-serif; max-width: 400px; margin: 50px auto; text-align: right;">
+  <h2>إرسال البيانات</h2>
+  <form id="dataForm">
+    <input type="text" id="name" placeholder="الاسم" required style="width:100%; padding:10px; margin-bottom:10px;" />
+    <input type="text" id="phone" placeholder="رقم الهاتف" required style="width:100%; padding:10px; margin-bottom:10px;" />
+    <textarea id="message" placeholder="الرسالة أو البيانات" style="width:100%; padding:10px; margin-bottom:10px;"></textarea>
+    <button type="submit" style="width:100%; padding:10px; background:#2da44e; color:white; border:none; cursor:pointer;">تسجيل مباشر</button>
+  </form>
+  <p id="status" style="margin-top:15px; font-weight:bold;"></p>
 
-<form action="https://script.google.com/macros/s/AKfycbxXgXUYmwyC6NPU2ysKrXHBGWjmrgIdcMhTpZSves7sPoC-yePKz-yNIeVpyryy6BzrhQ/exec"
-      method="POST"
-      target="hidden_iframe"
-      onsubmit="alert('تم الإرسال!');">
-  <input type="text" name="data" placeholder="اكتب البيانات" required />
-  <button type="submit">إرسال</button>
-</form>
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxXgXUYmwyC6NPU2ysKrXHBGWjmrgIdcMhTpZSves7sPoC-yePKz-yNIeVpyryy6BzrhQ/exec";
+    const form = document.getElementById("dataForm");
+    const statusText = document.getElementById("status");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      statusText.innerText = "جاري الإرسال...";
+
+      const payload = {
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        message: document.getElementById("message").value
+      };
+
+      fetch(scriptURL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        statusText.innerText = "تم تسجيل البيانات بنجاح!";
+        form.reset();
+      })
+      .catch(() => {
+        statusText.innerText = "حدث خطأ أثناء الإرسال.";
+      });
+    });
+  </script>
+</body>
+</html>
