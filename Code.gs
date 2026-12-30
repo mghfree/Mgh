@@ -1,20 +1,7 @@
-
-const url = "https://script.google.com/macros/s/AKfycbxXgXUYmwyC6NPU2ysKrXHBGWjmrgIdcMhTpZSves7sPoC-yePKz-yNIeVpyryy6BzrhQ/exec";
-
-fetch(url, {
-  method: "POST",
-  mode: "no-cors", // يمنع خطأ CORS عند الإرسال من متصفح خارجي
-  headers: {
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({
-    name: "الاسم هنا",
-    value: "البيانات هنا"
-  })
-})
-.then(() => {
-  console.log("تم إرسال الطلب بنجاح");
-})
-.catch((error) => {
-  console.error("حدث خطأ:", error);
-});
+{
+  "deploymentId": "AKfycbxLNXImM6HvBroWLQLCiOBt_zVewWVzAFvs4QSq89_C1Tl56eCXa5xI7vtPpN-Twl7D1w",
+  "scriptUrl": "https://script.google.com/macros/s/AKfycbxLNXImM6HvBroWLQLCiOBt_zVewWVzAFvs4QSq89_C1Tl56eCXa5xI7vtPpN-Twl7D1w/exec",
+  "method": "POST",
+  "mode": "no-cors",
+  "fields": ["name", "phone", "message", "date"]
+}
